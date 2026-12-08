@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatPrice } from '../utils/format.js';
 
-const EMPTY_FORM = { name: '', price: '', description: '', image: '', stock: '' };
+const EMPTY_FORM = { name: '', category: '', price: '', description: '', image: '', stock: '' };
 
 export default function AdminDashboard() {
   const { token, logout } = useAuth();
@@ -60,6 +60,7 @@ export default function AdminDashboard() {
     setEditingId(product._id);
     setForm({
       name: product.name,
+      category: product.category || '',
       price: String(product.price),
       description: product.description || '',
       image: product.image || '',
@@ -78,6 +79,7 @@ export default function AdminDashboard() {
 
     const payload = {
       name: form.name.trim(),
+      category: form.category.trim() || 'Uncategorized',
       price: Number(form.price),
       description: form.description.trim(),
       image: form.image.trim(),
@@ -142,6 +144,17 @@ export default function AdminDashboard() {
             <input name="name" value={form.name} onChange={handleChange} required maxLength={120} />
           </label>
 
+          <label className="field">
+            <span>Category</span>
+            <input
+              name="category"
+              value={form.category}
+              onChange={handleChange}
+              placeholder="e.g. Audio"
+              maxLength={60}
+            />
+          </label>
+
           <div className="field-row">
             <label className="field">
               <span>Price (USD)</span>
@@ -172,11 +185,11 @@ export default function AdminDashboard() {
           <label className="field">
             <span>Image URL</span>
             <input
-              type="url"
+              type="text"
               name="image"
               value={form.image}
               onChange={handleChange}
-              placeholder="https://example.com/image.jpg"
+              placeholder="/images/my-product.jpg or https://example.com/image.jpg"
             />
           </label>
 
@@ -216,6 +229,7 @@ export default function AdminDashboard() {
                 <thead>
                   <tr>
                     <th>Product</th>
+                    <th>Category</th>
                     <th>Price</th>
                     <th>Stock</th>
                     <th className="actions-col">Actions</th>
@@ -234,6 +248,9 @@ export default function AdminDashboard() {
                             {p.description ? <div className="muted small clamp">{p.description}</div> : null}
                           </div>
                         </div>
+                      </td>
+                      <td>
+                        {p.category ? <span className="tag">{p.category}</span> : <span className="muted">—</span>}
                       </td>
                       <td>{formatPrice(p.price)}</td>
                       <td>{p.stock}</td>

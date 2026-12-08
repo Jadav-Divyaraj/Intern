@@ -23,6 +23,7 @@ export default function ProductCard({ product, onAdd }) {
       </Link>
 
       <div className="card-body">
+        {product.category ? <span className="tag">{product.category}</span> : null}
         <h3 className="card-title">
           <Link to={detailUrl}>{product.name}</Link>
         </h3>

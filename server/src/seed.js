@@ -6,30 +6,34 @@ import Product from './models/Product.js';
 const samples = [
   {
     name: 'Wireless Headphones',
+    category: 'Audio',
     price: 89.99,
     description: 'Over-ear noise cancelling headphones with 30h battery life.',
-    image: 'https://picsum.photos/seed/headphones/600/450',
+    image: '/images/headphones.jpg',
     stock: 12,
   },
   {
     name: 'Smart Watch Series 5',
+    category: 'Wearables',
     price: 149.5,
     description: 'Fitness tracking, heart-rate monitor and always-on display.',
-    image: 'https://picsum.photos/seed/watch/600/450',
+    image: '/images/smart-watch.jpg',
     stock: 8,
   },
   {
     name: 'Ceramic Coffee Grinder',
+    category: 'Kitchen',
     price: 39.99,
     description: 'Manual burr grinder for a consistent, fresh grind every time.',
-    image: 'https://picsum.photos/seed/grinder/600/450',
+    image: '/images/coffee-grinder.jpg',
     stock: 20,
   },
   {
     name: 'Minimal Desk Lamp',
+    category: 'Home',
     price: 24.99,
     description: 'Adjustable warm-white LED lamp with a matte finish.',
-    image: 'https://picsum.photos/seed/lamp/600/450',
+    image: '/images/desk-lamp.jpg',
     stock: 0,
   },
 ];

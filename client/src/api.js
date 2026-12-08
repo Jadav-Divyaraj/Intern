@@ -29,7 +29,14 @@ async function request(path, { method = 'GET', body, token } = {}) {
 }
 
 export const api = {
-  getProducts: () => request('/products'),
+  getProducts: ({ search, category } = {}) => {
+    const params = new URLSearchParams();
+    if (search) params.set('search', search);
+    if (category && category !== 'All') params.set('category', category);
+    const qs = params.toString();
+    return request(`/products${qs ? `?${qs}` : ''}`);
+  },
+  getCategories: () => request('/products/categories'),
   getProduct: (id) => request(`/products/${id}`),
   createProduct: (payload, token) =>
     request('/products', { method: 'POST', body: payload, token }),

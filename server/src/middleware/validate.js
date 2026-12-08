@@ -18,6 +18,7 @@ export const loginRules = [
 
 export const productRules = [
   body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 120 }),
+  body('category').optional().isString().isLength({ max: 60 }).withMessage('Category cannot exceed 60 characters'),
   body('price').isFloat({ min: 0 }).withMessage('Price must be a number >= 0').toFloat(),
   body('stock').optional().isInt({ min: 0 }).withMessage('Stock must be an integer >= 0').toInt(),
   body('description').optional().isString().isLength({ max: 2000 }),

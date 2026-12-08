@@ -106,6 +106,7 @@ export default function ProductDetail() {
 
         <div className="detail-info">
           <div className="detail-status-row">
+            {product.category ? <span className="tag">{product.category}</span> : null}
             <span className={out ? 'stock out' : 'stock'}>
               {out ? 'Out of stock' : `In stock · ${product.stock} available`}
             </span>

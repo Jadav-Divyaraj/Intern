@@ -8,6 +8,12 @@ const productSchema = new mongoose.Schema(
       trim: true,
       maxlength: [120, 'Name cannot exceed 120 characters'],
     },
+    category: {
+      type: String,
+      default: 'Uncategorized',
+      trim: true,
+      maxlength: [60, 'Category cannot exceed 60 characters'],
+    },
     price: {
       type: Number,
       required: [true, 'Price is required'],

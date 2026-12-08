@@ -12,6 +12,7 @@ public storefront, and customers can add them to a persistent cart.
 
 **Storefront (`/`)**
 - Responsive product grid (image, name, price, stock, Add to Cart)
+- **Search** products by name/description and **filter by category**
 - Products load from the API and **auto-refresh every 5 seconds**
 - Header cart icon with a live item count
 - Click any product to open a dedicated **product detail page** (`/product/:id`)
@@ -108,7 +109,8 @@ Password: admin123
 
 | Method | Route                | Access | Purpose                  |
 | ------ | -------------------- | ------ | ------------------------ |
-| GET    | `/api/products`      | Public | List all products        |
+| GET    | `/api/products`      | Public | List all products (supports `?search=&category=`) |
+| GET    | `/api/products/categories` | Public | List distinct categories |
 | GET    | `/api/products/:id`  | Public | Get a single product     |
 | POST   | `/api/products`      | Admin  | Create a product         |
 | PUT    | `/api/products/:id`  | Admin  | Update a product         |
@@ -125,6 +127,7 @@ receive `401 Unauthorized`.
 ```json
 {
   "name": "Wireless Headphones",
+  "category": "Audio",
   "price": 89.99,
   "description": "Over-ear noise cancelling headphones.",
   "image": "https://example.com/headphones.jpg",
