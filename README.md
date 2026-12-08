@@ -14,6 +14,13 @@ public storefront, and customers can add them to a persistent cart.
 - Responsive product grid (image, name, price, stock, Add to Cart)
 - Products load from the API and **auto-refresh every 5 seconds**
 - Header cart icon with a live item count
+- Click any product to open a dedicated **product detail page** (`/product/:id`)
+
+**Product detail (`/product/:id`)**
+- Large image, name, price, stock status and full description
+- Quantity picker (capped at available stock) and Add to Cart
+- Live subtotal, breadcrumb navigation and back-to-store link
+- Handles loading, not-found and out-of-stock states
 
 **Cart (`/cart`)**
 - Add to cart; adding the same product again increases quantity
@@ -35,7 +42,7 @@ public storefront, and customers can add them to a persistent cart.
 │  └─ src/
 │     ├─ components/       # Header, ProductCard, ProtectedRoute
 │     ├─ context/          # CartContext (localStorage), AuthContext (JWT)
-│     ├─ pages/            # Home, Cart, AdminLogin, AdminDashboard
+│     ├─ pages/            # Home, ProductDetail, Cart, AdminLogin, AdminDashboard
 │     ├─ api.js            # fetch wrapper
 │     └─ utils/format.js
 └─ server/                 # Express API

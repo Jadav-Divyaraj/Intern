@@ -30,6 +30,7 @@ async function request(path, { method = 'GET', body, token } = {}) {
 
 export const api = {
   getProducts: () => request('/products'),
+  getProduct: (id) => request(`/products/${id}`),
   createProduct: (payload, token) =>
     request('/products', { method: 'POST', body: payload, token }),
   updateProduct: (id, payload, token) =>

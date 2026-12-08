@@ -19,16 +19,25 @@ function reducer(state, action) {
       const p = action.product;
       const id = p._id ?? p.id;
       const stock = typeof p.stock === 'number' ? p.stock : Infinity;
+      const amount = Math.max(1, Number(action.qty) || 1);
       const existing = state.find((i) => i.id === id);
 
       if (existing) {
-        if (existing.qty >= stock) return state;
-        return state.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i));
+        const nextQty = Math.min(existing.qty + amount, stock);
+        if (nextQty === existing.qty) return state;
+        return state.map((i) => (i.id === id ? { ...i, qty: nextQty } : i));
       }
       if (stock <= 0) return state;
       return [
         ...state,
-        { id, name: p.name, price: p.price, image: p.image, stock: p.stock, qty: 1 },
+        {
+          id,
+          name: p.name,
+          price: p.price,
+          image: p.image,
+          stock: p.stock,
+          qty: Math.min(amount, stock),
+        },
       ];
     }
     case 'INCREMENT':
@@ -68,7 +77,7 @@ export function CartProvider({ children }) {
       items,
       count,
       subtotal,
-      addItem: (product) => dispatch({ type: 'ADD', product }),
+      addItem: (product, qty = 1) => dispatch({ type: 'ADD', product, qty }),
       increment: (id) => dispatch({ type: 'INCREMENT', id }),
       decrement: (id) => dispatch({ type: 'DECREMENT', id }),
       removeItem: (id) => dispatch({ type: 'REMOVE', id }),

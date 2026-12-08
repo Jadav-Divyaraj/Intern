@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { formatPrice } from '../utils/format.js';
 
 export default function ProductCard({ product, onAdd }) {
   const [imgError, setImgError] = useState(false);
   const out = Number(product.stock) <= 0;
+  const detailUrl = `/product/${product._id ?? product.id}`;
 
   return (
     <article className="card">
-      <div className="card-img">
+      <Link to={detailUrl} className="card-img card-img-link" aria-label={`View ${product.name}`}>
         {product.image && !imgError ? (
           <img
             src={product.image}
@@ -18,10 +20,12 @@ export default function ProductCard({ product, onAdd }) {
         ) : (
           <div className="placeholder">No image</div>
         )}
-      </div>
+      </Link>
 
       <div className="card-body">
-        <h3 className="card-title">{product.name}</h3>
+        <h3 className="card-title">
+          <Link to={detailUrl}>{product.name}</Link>
+        </h3>
         {product.description ? <p className="muted clamp">{product.description}</p> : null}
 
         <div className="card-row">
@@ -32,6 +36,9 @@ export default function ProductCard({ product, onAdd }) {
         <button type="button" className="btn btn-primary btn-block" disabled={out} onClick={() => onAdd(product)}>
           {out ? 'Out of stock' : 'Add to Cart'}
         </button>
+        <Link to={detailUrl} className="details-link">
+          View details
+        </Link>
       </div>
     </article>
   );
